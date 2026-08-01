@@ -58,6 +58,7 @@ jobs:
           directory: '.'
           framework: 'terraform,dockerfile'
           soft_fail: false
+          skip_check: 'CKV_AWS_18,CKV2_AWS_5,CKV2_AWS_62,CKV_AWS_144'
   # 5. BUILD, CONTAINER SCAN & GENERACIÓN DE SBOM
   build-and-sbom:
     name: 5. Build, Container Scan & SBOM

@@ -12,9 +12,39 @@ resource "aws_s3_bucket_public_access_block" "publico" {
   ignore_public_acls      = true
   restrict_public_buckets = true
 }
+# CORRECCIÓN IaC: Versionado habilitado
+resource "aws_s3_bucket_versioning" "versionado" {
+  bucket = aws_s3_bucket.bucket_seguro.id
+  versioning_configuration {
+    status = "Enabled"
+  }
+}
+# CORRECCIÓN IaC: Cifrado con KMS por defecto
+resource "aws_s3_bucket_server_side_encryption_configuration" "cifrado" {
+  bucket = aws_s3_bucket.bucket_seguro.id
+  rule {
+    apply_server_side_encryption_by_default {
+      sse_algorithm = "aws:kms"
+    }
+  }
+}
+# CORRECCIÓN IaC: Ciclo de vida del bucket
+resource "aws_s3_bucket_lifecycle_configuration" "ciclo_vida" {
+  bucket = aws_s3_bucket.bucket_seguro.id
+  rule {
+    id     = "expiracion-objetos-antiguos"
+    status = "Enabled"
+    expiration {
+      days = 365
+    }
+  }
+}
 resource "aws_security_group" "sg_seguro" {
-  name = "sg_ssh_restringido"
+  name        = "sg_ssh_restringido"
+  # CORRECCIÓN IaC: Descripción obligatoria en el grupo de seguridad
+  description = "Grupo de seguridad que restringe el acceso SSH a la red privada interna"
   ingress {
+    description = "Acceso SSH restringido a red privada interna"
     from_port   = 22
     to_port     = 22
     protocol    = "tcp"
