@@ -64,6 +64,8 @@ jobs:
     name: 5. Build, Container Scan & SBOM
     needs: [sast, sca, iac-security]
     runs-on: ubuntu-latest
+    outputs:
+      image_tag: ${{ steps.meta.outputs.tags }}
     env:
       REGISTRY: ghcr.io
       IMAGE_NAME: jamesflores12/devsecops-lab
@@ -132,5 +134,5 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
       - name: Firmar Imagen mediante Sigstore (OIDC Keyless)
         run: |
-          IMAGE_REF="${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:sha-${{ github.sha }}"
+          IMAGE_REF="${{ needs.build-and-sbom.outputs.image_tag }}"
           cosign sign --yes "$IMAGE_REF"
