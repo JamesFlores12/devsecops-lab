@@ -14,4 +14,4 @@ def evaluar():
     # CORRECCIÓN SAST: Desactivación de ejecución dinámica
     return "Operación no permitida por políticas de seguridad", 400
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=8080)
+    app.run(host="0.0.0.0", port=8080)  # nosemgrep: python.flask.security.audit.app-run-param-config.avoid_app_run_with_bad_host -- Necesario para exponer el puerto fuera del contenedor Docker
