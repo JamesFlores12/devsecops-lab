@@ -1,0 +1,7 @@
+# Vulnerabilidades de perl-base sin parche disponible por el proveedor (Debian) a la fecha.
+# La aplicacion Flask no utiliza Perl en ningun punto de su codigo o dependencias.
+# Se documenta la excepcion siguiendo el principio de riesgo aceptado (accepted risk) en ausencia de fix.
+CVE-2026-13221
+CVE-2026-42496
+CVE-2026-57433
+CVE-2026-8376
