@@ -1,6 +1,8 @@
 # CORRECCIÓN CONTENEDOR: Imagen base moderna y actualizada
 FROM python:3.11-slim
 WORKDIR /app
+# CORRECCIÓN CONTENEDOR: Actualizar paquetes del sistema para eliminar CVEs críticos del OS base
+RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
 # Crear usuario no privilegiado
 RUN useradd -m appuser
 COPY app/ /app/
